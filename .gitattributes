@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.py text diff=python
+*.yaml text
+*.yml text
+*.md text
+*.png binary
+*.log text

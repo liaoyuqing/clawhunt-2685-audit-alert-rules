@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-12-07T05:08:09.640448Z",
+  "rules_loaded": [
+    "sensitive-view-burst",
+    "off-hours-bulk-export",
+    "multi-ip-login",
+    "permission-change-then-export",
+    "repeated-failed-login"
+  ],
+  "audit_events": 42,
+  "alerts": 1,
+  "notifications": 2,
+  "sink_deliveries": 1,
+  "pytest_runs": [
+    {
+      "label": "pytest-pg16.log",
+      "exit_code": 0,
+      "tail": "============================= 23 passed in 51.96s ============================="
+    },
+    {
+      "label": "pytest-sqlite.log",
+      "exit_code": 0,
+      "tail": "============================= 23 passed in 8.13s =============================="
+    }
+  ],
+  "ac3_measurement": {
+    "loaded_ids": [
+      "evidence-only-rule"
+    ],
+    "alerts": 1,
+    "notifications": 1
+  },
+  "alerts_detail": [
+    {
+      "rule_id": "sensitive-view-burst",
+      "subject_user_id": "u-alice",
+      "severity": "high",
+      "hit_count": 42,
+      "suppressed_hit_count": 1,
+      "first_hit_at": "2026-03-02T10:10:00",
+      "last_hit_at": "2026-03-02T10:40:00",
+      "notified_at": "2026-12-07T05:08:03.797462",
+      "evidence": {
+        "count": 21,
+        "threshold": 20,
+        "comparison": "gt",
+        "window_minutes": 10,
+        "first_event_at": "2026-03-02T10:00:00",
+        "last_event_at": "2026-03-02T10:10:00",
+        "event_ids": [
+          "073d25e0-176f-45f8-a63d-3e8aa467739a",
+          "b66781e2-5cf3-4e35-9811-fdeb9fd97005",
+          "e5743e56-74fc-4d4b-b464-b744b9056c6b",
+          "b62b0414-dd8f-4288-a2fc-f86ca5b2a1ce",
+          "7381bc8f-9229-4692-b966-79123a73e83d",
+          "a05da3cd-5f52-4bb7-b426-871612f0b953",
+          "c92f201c-01cc-4b5d-b1c0-ea3dcbb5d1a1",
+          "8d281aec-f5bc-4796-9d51-7d428cc1fc9a",
+          "acd83597-787f-4d82-af94-72ca70cf67f8",
+          "12363ab2-f14d-4df6-9cc6-734ad7d58325",
+          "d49679b4-be06-4c39-91e9-3e8224158fc6",
+          "b9841353-79d2-4f1d-bfae-e288ccbfa548",
+          "0e3c0c7b-9c5d-4375-840f-b874b6e9ec73",
+          "c67d9e8e-b2b3-445b-8247-2f4ae41d920d",
+          "c574fc5f-3b19-41e6-a180-e20aed7068bd",
+          "b6346cf9-50bb-4a6b-ba86-545ccbdd253e",
+          "4b3d4d5b-a9a4-4b07-9f72-d56b27af5bc4",
+          "44bd5837-b01a-4e8d-962b-d12b69ec7977",
+          "347d5ec8-465b-409c-8d38-7d946e9b56bb",
+          "a755515f-a990-4417-a7a1-f67307e479ef",
+          "e5c679b2-4ee7-4a75-a425-af3b96907879"
+        ],
+        "actions": [
+          "member.phone.view_plaintext"
+        ]
+      }
+    }
+  ],
+  "notifications_detail": [
+    {
+      "recipient": "auditor-a@example.invalid",
+      "channel": "collecting",
+      "status": "sent"
+    },
+    {
+      "recipient": "auditor-b@example.invalid",
+      "channel": "collecting",
+      "status": "sent"
+    }
+  ]
+}

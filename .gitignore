@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.coverage
+htmlcov/
+notify.log
+
+# The evidence logs are part of the delivery: never ignore evidence/.
+!evidence/
+!evidence/*.log

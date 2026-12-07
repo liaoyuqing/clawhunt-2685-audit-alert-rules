@@ -1,0 +1,20 @@
+# A second YAML file in the same directory. The engine merges every *.yaml
+# file it finds in the rules directory, so a team can split rules across
+# files, or drop a new file in, without touching the code.
+version: 1
+rules:
+  - id: repeated-failed-login
+    name: "短时间内多次登录失败"
+    type: count_in_window
+    enabled: true
+    severity: medium
+    description: >-
+      More than 8 failed logins for one account in 10 minutes, a brute force
+      pattern.
+    window_minutes: 10
+    threshold: 8
+    comparison: gt
+    suppress_minutes: 60
+    match:
+      actions:
+        - "auth.login.failed"

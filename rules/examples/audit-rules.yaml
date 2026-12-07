@@ -1,0 +1,96 @@
+# Audit anomaly alert rules.
+#
+# Every rule in this file is data, not code: the engine reads this file at
+# start-up and dispatches on the declared type. Adding, removing or retuning a
+# rule therefore never requires a code change.
+#
+# Field reference
+#   id                unique rule identifier (required)
+#   type              evaluator to use (required, see audit_alert/rules.py)
+#   enabled           false keeps the rule in the file but disables it
+#   window_minutes    size of the observation window
+#   threshold         value the observation must exceed (or reach)
+#   comparison        "gt" (default) or "gte" for count rules
+#   suppress_minutes  same rule + same subject stays quiet for this long
+#   match.actions     glob patterns on the audit action name
+#   match.actor_roles glob patterns on the actor role (empty = every role)
+#   match.batch_size_field  payload key holding the exported record count
+#   working_hours     local working window, used by the off-hours rule
+
+version: 1
+rules:
+  - id: sensitive-view-burst
+    name: "同一用户短时间大量查看手机号明文"
+    type: count_in_window
+    enabled: true
+    severity: high
+    description: >-
+      The same user read the clear-text mobile number more than 20 times
+      inside 10 minutes, which is far above normal CRM usage.
+    window_minutes: 10
+    threshold: 20
+    comparison: gt
+    suppress_minutes: 60
+    match:
+      actions:
+        - "member.phone.view_plaintext"
+      actor_roles: []
+
+  - id: off-hours-bulk-export
+    name: "非工作时间批量导出"
+    type: off_hours_bulk_export
+    enabled: true
+    severity: high
+    description: >-
+      A bulk export of member data performed outside the configured working
+      hours, which is a common sign of data exfiltration.
+    threshold: 500
+    suppress_minutes: 60
+    match:
+      export_actions:
+        - "member.export"
+        - "member.data.export"
+      actor_roles: []
+      batch_size_field: "record_count"
+    working_hours:
+      start_hour: 9
+      end_hour: 18
+      utc_offset_hours: 8
+      workdays: [1, 2, 3, 4, 5]
+
+  - id: multi-ip-login
+    name: "同一账号短时间多 IP 摘要登录"
+    type: multi_ip_login
+    enabled: true
+    severity: medium
+    description: >-
+      One account authenticated from several distinct IP digests inside a
+      short window, which suggests a shared or stolen credential.
+    window_minutes: 15
+    threshold: 3
+    comparison: gte
+    suppress_minutes: 60
+    match:
+      actions:
+        - "auth.login"
+
+  - id: permission-change-then-export
+    name: "权限变更后立即导出"
+    type: permission_change_then_export
+    enabled: true
+    severity: critical
+    description: >-
+      A member data export happened within minutes after a permission change
+      for the same account, a classic privilege escalation pattern.
+    window_minutes: 30
+    threshold: 0
+    suppress_minutes: 60
+    match:
+      export_actions:
+        - "member.export"
+        - "member.data.export"
+      permission_actions:
+        - "member.permission.change"
+        - "member.permission.grant"
+      batch_size_field: "record_count"
+
