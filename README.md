@@ -40,6 +40,7 @@ audit_alert/           engine package
 rules/examples/        the shipped example rules
 migrations/            Alembic migration (0001_initial)
 scripts/run_evidence.py regenerates everything under evidence/
+scripts/reverse_control.py breaks the guards on purpose and captures the red run
 tests/                 pytest suite
 ```
 
@@ -182,7 +183,10 @@ consumed through a stub:
   checks it, the expected value and the measured outcome;
 - `scenario-state.json`: the rows the engine really wrote to the database;
 - `ac1-ac2-timeline.png`: the audit stream and the raised alert, rendered
-  from those rows.
+  from those rows;
+- `reverse-control.log`: the deliberately broken run per acceptance criterion.
+  Each mutation turns the matching test file red, which shows the checks
+  really bite instead of only proving that nothing raised.
 
 Regenerate them with:
 
@@ -194,6 +198,16 @@ python scripts/run_evidence.py
 The script runs the test suite itself, replays the scenario against the same
 database and writes every number it measured. Nothing in `evidence/` is
 written by hand.
+
+To reproduce the reverse control:
+
+```bash
+python scripts/reverse_control.py
+```
+
+It breaks one rule at a time (burst threshold, suppression window, YAML
+loader), runs the matching acceptance test file and records the red output
+in `evidence/reverse-control.log`. The working tree is restored afterwards.
 
 ## Test data
 

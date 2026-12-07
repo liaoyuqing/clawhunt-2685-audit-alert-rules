@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T05:08:09.640448Z",
+  "generated_at": "2026-12-07T05:30:09.860674Z",
   "rules_loaded": [
     "sensitive-view-burst",
     "off-hours-bulk-export",
@@ -15,12 +15,12 @@
     {
       "label": "pytest-pg16.log",
       "exit_code": 0,
-      "tail": "============================= 23 passed in 51.96s ============================="
+      "tail": "============================= 23 passed in 53.58s ============================="
     },
     {
       "label": "pytest-sqlite.log",
       "exit_code": 0,
-      "tail": "============================= 23 passed in 8.13s =============================="
+      "tail": "============================= 23 passed in 4.83s =============================="
     }
   ],
   "ac3_measurement": {
@@ -39,7 +39,7 @@
       "suppressed_hit_count": 1,
       "first_hit_at": "2026-03-02T10:10:00",
       "last_hit_at": "2026-03-02T10:40:00",
-      "notified_at": "2026-12-07T05:08:03.797462",
+      "notified_at": "2026-12-07T05:30:04.818385",
       "evidence": {
         "count": 21,
         "threshold": 20,
@@ -48,27 +48,27 @@
         "first_event_at": "2026-03-02T10:00:00",
         "last_event_at": "2026-03-02T10:10:00",
         "event_ids": [
-          "073d25e0-176f-45f8-a63d-3e8aa467739a",
-          "b66781e2-5cf3-4e35-9811-fdeb9fd97005",
-          "e5743e56-74fc-4d4b-b464-b744b9056c6b",
-          "b62b0414-dd8f-4288-a2fc-f86ca5b2a1ce",
-          "7381bc8f-9229-4692-b966-79123a73e83d",
-          "a05da3cd-5f52-4bb7-b426-871612f0b953",
-          "c92f201c-01cc-4b5d-b1c0-ea3dcbb5d1a1",
-          "8d281aec-f5bc-4796-9d51-7d428cc1fc9a",
-          "acd83597-787f-4d82-af94-72ca70cf67f8",
-          "12363ab2-f14d-4df6-9cc6-734ad7d58325",
-          "d49679b4-be06-4c39-91e9-3e8224158fc6",
-          "b9841353-79d2-4f1d-bfae-e288ccbfa548",
-          "0e3c0c7b-9c5d-4375-840f-b874b6e9ec73",
-          "c67d9e8e-b2b3-445b-8247-2f4ae41d920d",
-          "c574fc5f-3b19-41e6-a180-e20aed7068bd",
-          "b6346cf9-50bb-4a6b-ba86-545ccbdd253e",
-          "4b3d4d5b-a9a4-4b07-9f72-d56b27af5bc4",
-          "44bd5837-b01a-4e8d-962b-d12b69ec7977",
-          "347d5ec8-465b-409c-8d38-7d946e9b56bb",
-          "a755515f-a990-4417-a7a1-f67307e479ef",
-          "e5c679b2-4ee7-4a75-a425-af3b96907879"
+          "ea69d6e6-3fe9-4fb0-9974-e33a2f468146",
+          "99ce940a-5ea2-44b5-9f03-aa8c23911650",
+          "6af46163-feea-48c6-9213-f2b62aa3d231",
+          "fbeedca4-7f03-4d58-ab67-5b8f96053197",
+          "c344b9b2-c0a3-4572-8e6c-ad9a84804de4",
+          "bbc3d9a4-a670-4bf3-839f-b16428ce47c5",
+          "c998056d-404f-4371-9f6b-e508db3c5e77",
+          "9e91dff8-604a-47be-84be-18a458fdbfc7",
+          "1ad1e9c8-d368-421d-8d8a-5453ece8ce49",
+          "5819158c-bdaf-44a7-ac4f-39f9b09d07e6",
+          "fd45dd1d-2af8-4bec-9c8b-90f4769aee59",
+          "b8afdc66-24d7-4c45-8a53-ee9576496bbd",
+          "1c1f5cf5-3586-4be7-bb20-e8e21cdb583c",
+          "b25a61f1-7878-4f5b-99b0-bd5dd37fa335",
+          "95c768c2-834c-42c9-8dd4-f6f24dd69bfa",
+          "52be30c0-e5b8-4a94-b214-46593f5833b4",
+          "bb737b54-08d7-4c0b-ace8-ca424f795e09",
+          "e9069df9-7b5d-4c52-9d02-b646e20ec4d1",
+          "195a658b-6f83-442a-9664-e601f1935428",
+          "f38bddec-82b1-493a-bc5a-a1c9c30226b2",
+          "61d7f52d-0f70-42bc-90a0-fd897cf15ab4"
         ],
         "actions": [
           "member.phone.view_plaintext"

@@ -1,0 +1,72 @@
+# Reverse control: each guard is broken on purpose, the checks must turn red.
+# Produced by scripts/reverse_control.py; every line below is captured pytest output.
+
+## AC1 mutation
+file: rules/examples/audit-rules.yaml
+change: threshold: 20  ->  threshold: 30
+why: raise the burst threshold above 20 so 21 clear-text views stay below the line
+command: python -m pytest tests/test_ac1_sensitive_view_burst.py -q
+exit_code: 1 (0 would mean the guard does not bite)
+expected: the one alert assertion and the per user assertion fail instead of passing
+observed output:
+            alice = spaced_events(21, actor_id="u-alice")
+            bob = spaced_events(21, actor_id="u-bob", start=datetime(2026, 3, 2, 11, 0, 0))
+            for event in alice + bob:
+                session.add(event)
+            session.commit()
+            alert_engine.process_events(alice + bob)
+            alerts = list(session.scalars(select(SecurityAlert)))
+    >       assert len(alerts) == 2
+    E       assert 0 == 2
+    E        +  where 0 = len([])
+    tests\test_ac1_sensitive_view_burst.py:107: AssertionError
+    =========================== short test summary info ===========================
+    FAILED tests/test_ac1_sensitive_view_burst.py::test_twentyone_plaintext_views_create_exactly_one_alert
+    FAILED tests/test_ac1_sensitive_view_burst.py::test_two_users_each_get_their_own_alert
+
+## AC2 mutation
+file: rules/examples/audit-rules.yaml
+change: suppress_minutes: 60  ->  suppress_minutes: 0
+why: drop the suppression window to zero so every repeat hit notifies again
+command: python -m pytest tests/test_ac2_suppression_window.py -q
+exit_code: 1 (0 would mean the guard does not bite)
+expected: the alert reuse assertion and the notification count assertion fail instead of passing
+observed output:
+            second_start = start + timedelta(minutes=30)
+            second_batch = spaced_events(21, actor_id="u-alice", start=second_start)
+            for event in second_batch:
+                session.add(event)
+            session.commit()
+            outcomes = alert_engine.process_events(second_batch)
+            alerts = list(session.scalars(select(SecurityAlert)))
+    >       assert len(alerts) == 1, "the running alert is reused instead of a new one"
+    E       AssertionError: the running alert is reused instead of a new one
+    E       assert 2 == 1
+    E        +  where 2 = len([<audit_alert.models.SecurityAlert object at 0x0000022CFB3D4D50>, <audit_alert.models.SecurityAlert object at 0x0000022CFB3E3D10>])
+    tests\test_ac2_suppression_window.py:38: AssertionError
+    =========================== short test summary info ===========================
+    FAILED tests/test_ac2_suppression_window.py::test_repeat_hits_inside_one_hour_do_not_notify_again
+
+## AC3 mutation
+file: audit_alert/rules.py
+change: files = sorted(p for p in path.glob('*.y*ml') if p.is_file())  ->  files = []  # reverse control: ignore every YAML file
+why: make the loader ignore YAML files so a rule added on disk never reaches the engine
+command: python -m pytest tests/test_ac3_yaml_rules.py -q
+exit_code: 1 (0 would mean the guard does not bite)
+expected: the YAML driven rule tests fail instead of passing
+observed output:
+            match:
+              actions: ["b"]
+        """,
+                encoding="utf-8",
+            )
+    >       with pytest.raises(RuleConfigError):
+    E       Failed: DID NOT RAISE <class 'audit_alert.rules.RuleConfigError'>
+    tests\test_ac3_yaml_rules.py:207: Failed
+    =========================== short test summary info ===========================
+    FAILED tests/test_ac3_yaml_rules.py::test_new_rule_in_yaml_creates_a_new_alert_without_code_change
+    FAILED tests/test_ac3_yaml_rules.py::test_retuning_the_threshold_is_pure_configuration
+    FAILED tests/test_ac3_yaml_rules.py::test_example_rule_files_load_and_expose_the_documented_rules
+    FAILED tests/test_ac3_yaml_rules.py::test_unknown_rule_type_is_rejected - Fai...
+    FAILED tests/test_ac3_yaml_rules.py::test_duplicate_rule_id_is_rejected - Fai...
+
